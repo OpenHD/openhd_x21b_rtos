@@ -1,0 +1,11 @@
+import os
+from building import *
+import rtconfig
+
+cwd = GetCurrentDir()
+src = Glob('*.c', strings=True)
+include = [cwd]
+
+group = DefineGroup('sbc', src, depend = ['RT_USING_RKSTACK_BT'], CPPPATH = include)
+
+Return('group')

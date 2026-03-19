@@ -1,0 +1,1 @@
+source from zephyr\include\zephyr\bluetooth

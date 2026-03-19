@@ -1,0 +1,10 @@
+from building import *
+
+cwd     = GetCurrentDir()
+src     = Glob('*.c') + Glob('*.cpp')
+CPPPATH = [cwd + '/../inc']
+LOCAL_CFLAGS = ' -Wno-error=dangling-pointer'
+
+group = DefineGroup('Lzma', src, depend = ['RT_USING_LZMA_LIB'], CPPPATH = CPPPATH, LOCAL_CFLAGS = LOCAL_CFLAGS)
+
+Return('group')

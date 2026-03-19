@@ -1,0 +1,29 @@
+
+menuconfig RT_USING_RKSTACK_BT
+	bool "RK960 Bluetooth support"
+	help
+	  This option enables Bluetooth support.
+
+    if RT_USING_RKSTACK_BT
+        config RT_RK_BT_UART
+            string "RK96x HCI uart"
+            default "uart1"
+
+        config RT_RK_BT_SETTING_BASE
+            string "RK96x settints base"
+            default "/data"
+
+        config RT_RK_BT_MAC_BASE
+            string "Store mac config file base"
+            default "/data/bt/"
+
+        config RT_RK_BT_FW_BASE
+            string "Set firmware file base"
+            default "/fw"
+
+        config RT_USING_FPGA_BT
+            bool "RK96x is fpga"
+            default n
+    endif
+#source "$RTT_DIR/third_party/rkstack/bt/bluetooth/Kconfig"
+

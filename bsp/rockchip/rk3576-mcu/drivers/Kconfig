@@ -1,0 +1,172 @@
+source "$BSP_DIR/../common/drivers/Kconfig"
+
+menu "RT-Thread rockchip rk3576 mcu drivers"
+
+config RT_USING_CRU
+    bool "Enable CRU"
+    default n
+
+menu "Enable UART"
+    config RT_USING_UART
+        bool "Enable UART"
+        default n
+
+    if RT_USING_UART
+    config RT_USING_UART0
+        bool "Enable UART0"
+        default n
+    config RT_USING_UART2
+        bool "Enable UART2"
+        default n
+    config RT_USING_UART5
+        bool "Enable UART5"
+        default n
+    config RT_USING_UART7
+        bool "Enable UART7"
+        default n
+    config RT_USING_UART8
+        bool "Enable UART8"
+        default n
+    endif
+endmenu
+
+if RT_USING_SPI
+menu "Enable SPI"
+    config RT_USING_SPI0
+        bool "Enable SPI0"
+        default n
+
+    config RT_USING_SPI1
+        bool "Enable SPI1"
+        default n
+
+    config RT_USING_SPI2
+        bool "Enable SPI2"
+        default n
+
+    config RT_USING_SPI3
+        bool "Enable SPI3"
+        default n
+
+    config RT_USING_SPI4
+        bool "Enable SPI4"
+        default n
+endmenu
+endif
+
+if RT_USING_PWM
+menu "Enable PWM"
+    config RT_USING_PWM0
+        bool "Enable PWM0"
+        select RT_USING_EVENT
+        default n
+
+    config RT_USING_PWM1
+        bool "Enable PWM1"
+        select RT_USING_EVENT
+        default n
+
+    config RT_USING_PWM2
+        bool "Enable PWM2"
+        select RT_USING_EVENT
+        default n
+endmenu
+endif
+
+config RT_USING_SARADC
+    bool "Enable Saradc"
+    depends on RT_USING_ADC
+    default n
+
+config RT_USING_I2C6
+    bool "Enable I2C6"
+    depends on RT_USING_I2C
+    default n
+
+config RT_USING_I2C7
+    bool "Enable I2C7"
+    depends on RT_USING_I2C
+    default n
+
+config RT_USING_I2C8
+    bool "Enable I2C8"
+    depends on RT_USING_I2C
+    default n
+
+config RT_USING_TSADC
+    bool "Enable TSADC"
+    default n
+
+config RT_USING_PERI_EN
+    bool "Enable PERI_5V_EN"
+    default n
+
+config RT_USING_DISPLAY
+    bool "Enable Display"
+    depends on RT_USING_WFD
+    default n
+
+config RT_USING_DISPLAY_FBD_MODE
+    bool "Enable Fast Boot Display Mode"
+    depends on RT_USING_DISPLAY
+    default n
+
+choice
+    prompt "Fast Boot Display Mode"
+    depends on RT_USING_DISPLAY_FBD_MODE
+
+    config RT_USING_DISPLAY_FBD_FROM_RTOS
+        bool "Initialize Display Subsystem in RTOS"
+        depends on RT_USING_VOP2
+        default n
+
+    config RT_USING_DISPLAY_FBD_FROM_UBOOT_TO_RTOS
+        bool "Initialize Display Subsystem in U-Boot"
+        depends on RT_USING_VOP2
+        default n
+endchoice
+
+config RT_USING_VOP2
+    bool "Enable VOP2"
+    depends on RT_USING_DISPLAY
+    default n
+
+menu "Enable EDPTX"
+    config RT_USING_EDPTX
+        bool "Enable EDPTX"
+        depends on RT_USING_DISPLAY
+        select RT_USING_VOP2
+        default n
+
+    if RT_USING_EDPTX
+    config RT_USING_EDPTX0
+        bool "Enable EDPTX0"
+        default n
+    endif
+endmenu
+
+menu "Enable HDPTXPHY"
+    config RT_USING_HDPTXPHY
+        bool "Enable HDPTXPHY"
+        depends on RT_USING_DISPLAY
+        default n
+
+    if RT_USING_HDPTXPHY
+    config RT_USING_HDPTXPHY0
+        bool "Enable HDPTXPHY0"
+        default n
+    endif
+endmenu
+
+choice
+    prompt "Select WFD Configuration"
+    depends on RT_USING_DISPLAY
+
+    config RT_USING_RK3576_TEST2_WFD_CFG
+        bool "Using RK3576 TEST2 WFD Configuration"
+        depends on RT_USING_VOP2
+        default n
+endchoice
+
+endmenu
+

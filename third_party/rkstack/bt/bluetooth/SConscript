@@ -1,0 +1,29 @@
+import os
+import rtconfig
+from building import *
+import shutil
+Import('RTT_ROOT')
+
+cwd = GetCurrentDir()
+objs = []
+list = os.listdir(cwd)
+
+sys.path.append(cwd)
+rk_bt_config_file = os.path.join(cwd, 'include/cfg/rk_bt_config.h')
+import rk_bt_config
+
+if GetDepend('RT_USING_RKSTACK_BT'):
+    rk_bt_config.set(rk_bt_config_file)
+
+btlib = "rkstack_bt"
+
+if GetDepend('RKMCU_RK2118'):
+    btlib = "rkstack_bt_rk2118"
+if GetDepend('RKMCU_RK2116'):
+    btlib = "rkstack_bt_rk2116"
+
+
+include = [cwd, cwd + '/include', cwd + '/include/cfg']
+group = DefineGroup(btlib, objs, depend = ['RT_USING_RKSTACK_BT'], CPPPATH = include)
+
+Return('group')

@@ -1,0 +1,12 @@
+# NAME		Relative path
+#
+#HWDEF		HWDEF
+parameter       parameter.txt
+package-file	package-file
+cpu0_secure_a   ../../Image/tfm_s.img.lzma
+cpu0_os_a       ../../Image/rtt0.img.lzma
+dsp0_a          ../../Image/dsp0.img.lzma
+dsp1_a          ../../Image/dsp1.img.lzma
+root            ../../Image/root.img.lzma
+#rkstudio_a      ../../../../../components/hifi4/rtt/rkstudio_bin/rk2116/evb1_audio_pipe_demo/evb1_audio_pipe_demo.bin.lzma
+# userdata       ../../Image/userdata.img
